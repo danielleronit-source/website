@@ -276,3 +276,16 @@
 .iemt-page .featured-written-testimonial [hidden] { display: none; }
 
 .iemt-page .mid-page-booking { margin: 40px auto 0; }
+
+/* Keep the discovery-call invitation on one line on iPhone-sized screens. */
+@media (max-width: 520px) {
+  .iemt-page main a.button[href="#discovery-request"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 12px;
+    font-size: clamp(11px, 3.2vw, 14px);
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+}
