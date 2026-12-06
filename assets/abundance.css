@@ -13,20 +13,13 @@
 .abundance-page .abundance-themes {background: var(--paper);}
 .abundance-page .dream-hero {background-color: var(--sage); background-image: linear-gradient(rgba(191,207,180,.48),rgba(225,234,217,.66)),url('media/iemt-silk-hero.png'); background-blend-mode: normal, luminosity;}
 .abundance-page .dream-hero h1 {color: #334c36;}
-.abundance-page .dream-hero .dream-program-title {
+.abundance-page .dream-hero .dream-headline {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(52px, 9vw, 104px);
+  font-size: clamp(40px, 6.2vw, 70px);
   font-weight: 500;
   line-height: .96;
   letter-spacing: -.025em;
   text-transform: uppercase;
-  text-wrap: balance;
-}
-.dream-hero .dream-lead {
-  max-width: 790px;
-  margin: 24px auto 0;
-  font-size: clamp(20px, 3vw, 30px);
-  line-height: 1.4;
   text-wrap: balance;
 }
 .abundance-page h2::after {content: ""; display: block; width: 54px; height: 2px; margin-top: 24px; background: var(--salmon);}
@@ -46,11 +39,56 @@
 .abundance-page p:last-child {margin-bottom: 0;}
 .abundance-page strong {font-weight: 700; color: var(--ink);}
 .dream-hero .dream-subheading {max-width: 680px; margin: 26px auto 40px; color: var(--ink); font-size: clamp(23px,3vw,31px); line-height: 1.5; font-family: "Cormorant Garamond",Georgia,serif;}
+.dream-hero h2.dream-subheading {font-weight: 400; letter-spacing: normal;}
+.abundance-page .dream-hero h2.dream-subheading::after {display: none;}
+.dream-hero-copy {max-width: 640px; margin: 0 auto 24px;}
+.dream-hero-copy p {font-size: clamp(16px, 1.7vw, 18px); line-height: 1.6;}
 .dream-opening {max-width: 650px; margin: 0 auto;}
 .dream-opening p {margin-bottom: 18px;}
 .dream-hero .button {margin-top: 30px;}
+.dream-hero .hero-application-note {max-width: 420px; margin: 12px auto 0; font-size: 14px; line-height: 1.5;}
 .dream-themes {margin-bottom: 32px;}
 .dream-themes p {padding: 20px 0; margin: 0; border-bottom: 1px solid var(--line);}
+.abundance-page:lang(en) {
+  --journey-paper: #fdfcf8;
+  --quote-sage: #e2ecd8;
+  --journey-green: #507247;
+}
+.abundance-page .dream-hero + .abundance-themes:lang(en) {
+  background-color: var(--journey-paper);
+}
+.abundance-page .dream-hero + .abundance-themes:lang(en) :is(h2, p, strong) {
+  color: var(--journey-green);
+}
+.abundance-page .abundance-journey:lang(en) {
+  padding-bottom: clamp(30px, 5vw, 60px);
+  background-color: var(--sage-soft);
+  color: #526852;
+}
+.abundance-journey:lang(en) .dream-themes {margin-bottom: 0;}
+.abundance-page :is(.abundance-journey:lang(en), .abundance-mindset, .abundance-imagine) h2 {
+  color: var(--journey-green);
+  font-weight: 500;
+}
+.abundance-page .abundance-journey:lang(en) strong,
+.abundance-page .abundance-pull-quote strong {color: var(--journey-green);}
+.abundance-quote-band {
+  padding: clamp(28px, 5vw, 62px) 22px clamp(64px, 9vw, 110px);
+  background: linear-gradient(to bottom, var(--sage-soft), var(--quote-sage) 38% 66%, var(--journey-paper));
+  scroll-margin-top: 24px;
+}
+.abundance-pull-quote {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+.abundance-pull-quote p {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(34px, 5.4vw, 55px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
 .abundance-page .clean-list {margin-bottom: 32px;}
 .dream-stories h3 {font-family: "Cormorant Garamond",Georgia,serif; font-weight: 400; font-size: clamp(28px,4vw,38px); line-height: 1.2; margin: 48px 0 24px;}
 .dream-placeholder-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px;}
@@ -62,7 +100,7 @@
 .dream-placeholder-grid > .placeholder {margin: 0; min-width: 0;}
 .dream-placeholder-grid blockquote p {font-size: 17px;}
 .dream-written-testimonial {grid-column: 1 / -1; margin: 0; padding: clamp(24px,4vw,44px); border: 1px solid var(--line); background: rgba(255,253,249,.72);}
-.dream-written-testimonial h4 {margin: 0 0 24px; color: var(--ink); font-family: "Cormorant Garamond",Georgia,serif; font-size: clamp(28px,4vw,38px); font-weight: 400; line-height: 1.25;}
+.dream-written-testimonial :is(h3, h4) {margin: 0 0 24px; color: var(--ink); font-family: "Cormorant Garamond",Georgia,serif; font-size: clamp(28px,4vw,38px); font-weight: 400; line-height: 1.25;}
 .dream-placeholder-grid footer {display: block; padding: 0; margin-top: 20px; border: 0; background: none; font-size: 13px; line-height: 1.6;}
 .dream-placeholder-note {font-size: 16px;}
 .dream-screenshot-gallery {columns: 2; column-gap: 24px; margin-top: 28px;}
@@ -174,8 +212,8 @@
 .abundance-possibilities .clean-list strong {font-weight: 700;}
 
 /* Maintain alternating backgrounds as sections are added or removed. */
-.abundance-page main > section:nth-of-type(2n) {background-color: var(--paper);}
-.abundance-page main > section:nth-of-type(2n + 3) {background-color: var(--sage-soft);}
+.abundance-page main > :nth-child(2n of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience))) {background-color: var(--paper);}
+.abundance-page main > :nth-child(2n + 3 of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience))) {background-color: var(--sage-soft);}
 
 .abundance-theme-list {list-style: none; padding: 0; margin: 36px 0 24px; counter-reset: abundance-theme; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;}
 .abundance-theme-list > li {counter-increment: abundance-theme; min-width: 0; padding: clamp(24px,3vw,32px); border: 1px solid var(--line); background: rgba(251,248,242,.75);}
@@ -230,23 +268,78 @@
 
 .abundance-page .financial-note { display: block; margin-top: 10px; font-size: 14px; font-weight: 300; line-height: 1.6; }
 
-/* Let the opening texture dissolve into the participant video section. */
+/* Let the opening texture dissolve into the next section. */
 .abundance-page .dream-hero { position: relative; isolation: isolate; padding-bottom: 150px; }
 .abundance-page .dream-hero::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: 180px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(251,248,242,.35) 30%, var(--paper) 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(251,248,242,.35) 30%, var(--journey-paper, var(--paper)) 100%);
   pointer-events: none;
   z-index: -1;
 }
 .abundance-page .abundance-stories-intro { background: var(--paper); padding-top: 12px; padding-bottom: 80px; }
+.abundance-page .abundance-mindset {
+  background: var(--journey-paper);
+  color: var(--journey-green);
+  padding-top: 12px;
+}
+.abundance-mindset p,
+.abundance-mindset .clean-list li { color: inherit; }
+.abundance-mindset .clean-list li { padding: 0; font-weight: 400; }
+.abundance-mindset .clean-list li::before {
+  content: "$" / "";
+  position: static;
+  display: inline-block;
+  width: 1.75em;
+  height: 1.75em;
+  margin-inline-end: .65em;
+  border: 1px solid currentColor;
+  background: var(--salmon-soft);
+  color: var(--salmon-deep);
+  font-size: .7em;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: .1em;
+}
+.abundance-page .abundance-imagine { background-color: var(--salmon-soft); }
+.abundance-page .abundance-imagine h2 { font-weight: 700; text-wrap: balance; }
+.abundance-imagine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin: 0 0 clamp(28px, 5vw, 48px);
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.abundance-imagine-grid li {
+  display: flex;
+  align-items: center;
+  padding: clamp(16px, 2.5vw, 24px);
+  border-inline-start: 3px solid var(--salmon);
+  border-radius: 4px 16px 16px 4px;
+  background: var(--journey-paper);
+  color: var(--journey-green);
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.abundance-page .abundance-imagine strong { color: var(--journey-green); }
+.abundance-page .abundance-audience { background-color: var(--journey-paper); }
+.abundance-page .abundance-audience :is(h2, p) { color: var(--journey-green); }
+.abundance-page .abundance-quote-band ~ .abundance-stories-intro {
+  background-color: var(--sage-soft);
+  padding-top: clamp(36px, 6vw, 72px);
+}
 .abundance-page .abundance-stories-intro .narrow { width: min(900px, 100%); }
 .abundance-page .abundance-stories-intro h2 { font-size: clamp(32px, 4.2vw, 44px); margin-bottom: 14px; }
 .abundance-page .abundance-stories-intro h2::after { display: none; }
-.abundance-page .abundance-stories-intro p { margin: 0 auto 30px; font-size: 17px; line-height: 1.6; }
+.abundance-page .abundance-stories-intro > .narrow > p:not(.eyebrow) { margin: 0 auto 30px; font-size: 17px; line-height: 1.6; }
 .abundance-page .abundance-stories-intro .testimonial-video { border-radius: 12px; box-shadow: 0 12px 36px rgba(41,61,48,.12); }
+.abundance-stories-intro .more-participant-stories { text-align: start; }
+.abundance-stories-intro .more-participant-stories summary { text-align: center; font-weight: 700; }
 @media (max-width: 600px) {
   .abundance-page .dream-hero { padding-bottom: 112px; }
   .abundance-page .dream-hero::after { height: 125px; }
