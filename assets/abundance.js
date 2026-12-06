@@ -15,12 +15,22 @@
 })();
 
 (() => {
-  const dismiss = document.querySelector('.contact-dismiss');
+  const widget = document.querySelector('.contact-widget');
+  if (!widget) return;
+  const hero = document.querySelector('.dream-hero:lang(en)');
+  if (hero && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      widget.classList.toggle('contact-hero-hidden', entry.isIntersecting);
+    });
+    observer.observe(hero);
+  }
+
+  const dismiss = widget.querySelector('.contact-dismiss');
   if (!dismiss) return;
   dismiss.addEventListener('click', () => {
-    document.querySelector('.contact-greeting').hidden = true;
-    document.querySelector('.contact-widget').classList.add('contact-compact');
-    document.querySelector('.contact-launcher').focus({preventScroll: true});
+    widget.querySelector('.contact-greeting').hidden = true;
+    widget.classList.add('contact-compact');
+    widget.querySelector('.contact-launcher').focus({preventScroll: true});
   });
 })();
 

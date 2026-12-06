@@ -13,9 +13,12 @@
 .abundance-page .abundance-themes {background: var(--paper);}
 .abundance-page .dream-hero {background-color: var(--sage); background-image: linear-gradient(rgba(191,207,180,.48),rgba(225,234,217,.66)),url('media/iemt-silk-hero.png'); background-blend-mode: normal, luminosity;}
 .abundance-page .dream-hero h1 {color: #334c36;}
+.abundance-page .dream-hero:lang(en) > .narrow {width: min(1200px, 100%);}
 .abundance-page .dream-hero .dream-headline {
+  max-width: 960px;
+  margin-inline: auto;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(46px, 7.5vw, 82px);
+  font-size: clamp(48px, 9vw, 92px);
   font-weight: 500;
   line-height: .96;
   letter-spacing: -.025em;
@@ -41,8 +44,9 @@
 .dream-hero .dream-subheading {max-width: 680px; margin: 26px auto 40px; color: var(--ink); font-size: clamp(23px,3vw,31px); line-height: 1.5; font-family: "Cormorant Garamond",Georgia,serif;}
 .dream-hero h2.dream-subheading {font-weight: 400; letter-spacing: normal;}
 .abundance-page .dream-hero h2.dream-subheading::after {display: none;}
-.dream-hero-copy {max-width: 640px; margin: 0 auto 24px;}
+.dream-hero-copy {max-width: 900px; margin: 0 auto 20px;}
 .dream-hero-copy p {font-size: clamp(16px, 1.7vw, 18px); line-height: 1.6;}
+.dream-hero-copy p:not(:last-child) {margin-bottom: 20px;}
 .dream-opening {max-width: 650px; margin: 0 auto;}
 .dream-opening p {margin-bottom: 18px;}
 .dream-hero .button {margin-top: 30px;}
@@ -268,6 +272,7 @@
 .contact-launcher:hover {border-color: var(--sage-deep);}
 .contact-message:focus-visible,.contact-launcher:focus-visible,.contact-dismiss:focus-visible {outline: 3px solid var(--salmon); outline-offset: 4px;}
 .contact-greeting[hidden] {display: none;}
+.contact-widget.contact-hero-hidden {visibility: hidden;}
 @media (max-width: 600px) {.contact-widget {right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: min(280px, calc(100vw - 32px));} .contact-launcher img {width: 46px; height: 46px;} .contact-message {font-size: 15px; padding-top: 16px; padding-bottom: 16px;}}
 
 .contact-widget.contact-compact {width: auto;}
@@ -306,6 +311,14 @@
 
 /* Let the opening texture dissolve into the next section. */
 .abundance-page .dream-hero { position: relative; isolation: isolate; padding-bottom: 150px; }
+.abundance-page .dream-hero:lang(en) {
+  padding-top: clamp(44px, 5vw, 54px);
+  padding-bottom: clamp(92px, 10vw, 116px);
+}
+.abundance-page .dream-hero:lang(en) .dream-subheading {max-width: 1120px; margin-top: 24px; margin-bottom: 22px;}
+.dream-hero:lang(en) .cohort-start {margin-bottom: 13px;}
+.dream-hero .hero-price {display: block; margin-top: 6px;}
+.dream-hero:lang(en) .button {margin-top: 18px;}
 .abundance-page .dream-hero::after {
   content: "";
   position: absolute;
