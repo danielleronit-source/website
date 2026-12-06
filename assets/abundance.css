@@ -15,11 +15,11 @@
 .abundance-page .dream-hero h1 {color: #334c36;}
 .abundance-page .dream-hero .dream-headline {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(40px, 6.2vw, 70px);
+  font-size: clamp(46px, 7.5vw, 82px);
   font-weight: 500;
   line-height: .96;
   letter-spacing: -.025em;
-  text-transform: uppercase;
+  text-transform: none;
   text-wrap: balance;
 }
 .abundance-page h2::after {content: ""; display: block; width: 54px; height: 2px; margin-top: 24px; background: var(--salmon);}
@@ -169,6 +169,28 @@
 .abundance-process li::before {content: counter(process,decimal-leading-zero); position: absolute; left: 0; top: 5px; color: var(--sage-deep); font-size: 14px;}
 .abundance-process h3,.integration-note h3 {margin: 0 0 12px; font-family: "Cormorant Garamond",Georgia,serif; font-size: 29px; font-weight: 400; line-height: 1.2;}
 .abundance-process p {margin: 0;}
+.abundance-page .abundance-join {background: var(--journey-paper);}
+.abundance-join h2 {color: var(--journey-green); font-weight: 500;}
+.abundance-join h2::after {margin-inline: auto;}
+.abundance-page .abundance-join .abundance-process {margin-bottom: 28px;}
+.abundance-join .abundance-process li {
+  padding: 22px 0 22px 58px;
+  border-bottom: 1px solid var(--line);
+}
+.abundance-join .abundance-process li::before {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  top: 22px;
+  border-radius: 50%;
+  background: var(--quote-sage);
+  font-size: 17px;
+  font-weight: 700;
+}
+.abundance-join .abundance-process h3 {margin-bottom: 6px; color: var(--ink); font-weight: 500;}
+.abundance-join .cohort-apply .button {width: 100%; min-width: 0; text-align: center;}
+.abundance-join .cohort-start {margin-top: 12px;}
 .integration-note {padding: clamp(24px,4vw,36px); margin: 28px 0; border-left: 3px solid var(--sage); background: var(--sage-soft);}
 .abundance-page .abundance-group {background: var(--sage); --muted: var(--ink);}
 .abundance-group p {color: var(--ink);}
@@ -212,8 +234,8 @@
 .abundance-possibilities .clean-list strong {font-weight: 700;}
 
 /* Maintain alternating backgrounds as sections are added or removed. */
-.abundance-page main > :nth-child(2n of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience))) {background-color: var(--paper);}
-.abundance-page main > :nth-child(2n + 3 of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience))) {background-color: var(--sage-soft);}
+.abundance-page main > :nth-child(2n of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--paper);}
+.abundance-page main > :nth-child(2n + 3 of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--sage-soft);}
 
 .abundance-theme-list {list-style: none; padding: 0; margin: 36px 0 24px; counter-reset: abundance-theme; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;}
 .abundance-theme-list > li {counter-increment: abundance-theme; min-width: 0; padding: clamp(24px,3vw,32px); border: 1px solid var(--line); background: rgba(251,248,242,.75);}
@@ -263,6 +285,20 @@
 .abundance-page .waitlist-note { font-size: 15px; line-height: 1.6; }
 .abundance-page .abundance-waitlist .button { width: 100%; min-width: 0; white-space: normal; cursor: pointer; }
 .abundance-page .abundance-waitlist .button:disabled { opacity: .7; cursor: wait; }
+.abundance-page .abundance-application {
+  max-width: 680px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--journey-paper);
+}
+.abundance-page .abundance-application .waitlist-field :is(input, textarea) {
+  border-color: var(--line);
+  border-radius: 8px;
+}
+.abundance-page .abundance-application .waitlist-field textarea {min-height: 104px;}
+.abundance-page .abundance-application .button {margin-top: 0; border-radius: 8px;}
+.abundance-application .waitlist-note {margin: 14px 0 0;}
 .abundance-page .waitlist-status { margin-top: 20px; font-size: 17px; }
 .abundance-page .waitlist-status:empty, .abundance-page .waitlist-honeypot { display: none; }
 

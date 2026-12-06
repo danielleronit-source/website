@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/IEMT/style.css?v=iemt-moshe-1">
   <link rel="stylesheet" href="/assets/offerings.css?v=1">
 
-  <link rel="stylesheet" href="/assets/abundance.css?v=group-screenshots-1">
+  <link rel="stylesheet" href="/assets/abundance.css?v=application-form-3">
   <link rel="stylesheet" href="/assets/site-header.css?v=menu-click-fix-2">
 
 
@@ -234,7 +234,30 @@
         <p>If after your first session you feel this isn’t for you, just let me know and you’ll receive a <strong>full refund, no questions asked.</strong></p>
       </div>
       <details class="cohort-dates"><summary>What you’ll need for each session</summary><p>A computer with your camera at eye level, reliable internet, and a quiet, private space. Please arrive with time and attention for yourself.</p></details>
-      <p class="cohort-apply"><a class="button" href="#abundance-waitlist">Apply to Join the Container</a></p>
+    </div>
+  </section>
+
+  <section id="how-to-join" class="text-section abundance-join" aria-labelledby="how-to-join-title">
+    <div class="narrow">
+      <h2 id="how-to-join-title" class="center">How to join the container</h2>
+      <ol class="abundance-process" role="list">
+        <li>
+          <h3>Submit your application</h3>
+          <p>Fill out a short application form so I can get to know you and understand what you're looking to shift. It takes approximately 5 minutes.</p>
+        </li>
+        <li>
+          <h3>Schedule your qualifying call</h3>
+          <p>I'll reach out via WhatsApp or email to schedule a call, answer your questions, and ensure that the program and nervous system work are a good fit for you at this time.</p>
+        </li>
+        <li>
+          <h3>Secure your place</h3>
+          <p>Complete your registration, join our private WhatsApp group, and receive everything you need to begin your eight-week journey.</p>
+        </li>
+      </ol>
+      <div class="cohort-apply center">
+        <a class="button" href="#abundance-waitlist">Apply to Join the Container</a>
+        <p class="cohort-start">Limited to 8 women · Starting January 2027</p>
+      </div>
     </div>
   </section>
 
@@ -349,38 +372,41 @@
 
 
   <section id="next-cohort" class="closing dream-closing">
-    <div class="dream-closing-layout">
-    <img class="dream-closing-photo" src="/assets/media/danielle-abundance-closing.jpg" alt="Danielle smiling and looking upward in a red dress among tropical palms" width="828" height="1242" loading="lazy">
     <div class="narrow center">
       <p class="eyebrow"><strong>The Abundance Container</strong></p>
       <h2>Ready to make room for more?</h2>
       <p><strong>8 weeks · 8 live 90-minute sessions · ₪1,800 NIS or $555 USD · Limited to 8 women</strong></p>
       <p>Next cohort coming soon!<br><strong>January 2027</strong></p>
-      <p>If you’re ready to grow your work, earn more, and meet what comes up along the way, I’d love to welcome you. Apply below and I’ll email you the dates and next steps.</p>
-
-
-      <form id="abundance-waitlist" class="abundance-waitlist" action="https://formsubmit.co/danielleronit@gmail.com" method="post">
+      <form id="abundance-waitlist" class="abundance-waitlist abundance-application" aria-label="Abundance Container application" action="https://formsubmit.co/danielleronit@gmail.com" method="post">
+        <p class="center">Take the first step toward joining the Abundance Container.</p>
         <input type="hidden" name="_subject" value="Abundance Container application">
         <input type="hidden" name="_template" value="table">
         <input class="waitlist-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="waitlist-field">
-          <label for="waitlist-name">Your name</label>
-          <input id="waitlist-name" name="name" type="text" autocomplete="name" maxlength="150" required>
+          <label for="waitlist-name">Full name</label>
+          <input id="waitlist-name" name="name" type="text" autocomplete="name" maxlength="150" placeholder="Your name" required>
         </div>
         <div class="waitlist-field">
-          <label for="waitlist-email">Your email</label>
-          <input id="waitlist-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" required>
+          <label for="waitlist-email">Email address</label>
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="254" placeholder="Your email" required>
         </div>
         <div class="waitlist-field">
-          <label for="waitlist-message">Your message (optional)</label>
-          <textarea id="waitlist-message" name="message" rows="5" maxlength="5000" placeholder="Write your message here"></textarea>
+          <label for="application-whatsapp">WhatsApp number (optional)</label>
+          <input id="application-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="Including country code">
         </div>
-        <p class="waitlist-note">I’ll use your details to contact you about your application. Applying does not commit you to joining.</p>
-        <button class="button" type="submit">Submit My Application</button>
+        <div class="waitlist-field">
+          <label for="application-interest">What draws you to the Abundance Container?</label>
+          <textarea id="application-interest" name="interest" rows="4" maxlength="5000" placeholder="Tell me a little about yourself..." required></textarea>
+        </div>
+        <div class="waitlist-field">
+          <label for="application-goal">What would you love to shift in your relationship with money and abundance?</label>
+          <textarea id="application-goal" name="goal" rows="4" maxlength="5000" placeholder="Share whatever feels relevant..." required></textarea>
+        </div>
+        <button class="button" type="submit" aria-describedby="application-followup application-no-commitment">Submit My Application</button>
         <p class="waitlist-status" role="status" aria-live="polite"></p>
+        <p id="application-followup" class="waitlist-note center">I'll personally reach out via WhatsApp or email to schedule your qualifying call.</p>
+        <p id="application-no-commitment" class="waitlist-note center">Applying is free and does not commit you to joining.</p>
       </form>
-
-    </div>
     </div>
   </section>
 </main>
@@ -403,7 +429,7 @@
 <script src="/assets/abundance.js?v=waitlist-1" defer></script>
 <script src="/assets/language-switch.js?v=1" defer></script>
 <script src="/assets/site-navigation.js?v=menu-click-fix-2" defer></script>
-<script src="/abundance/waitlist.js?v=application-1" defer></script>
+<script src="/abundance/waitlist.js?v=application-2" defer></script>
 <script src="/assets/offerings.js?v=2" defer></script>
 </body>
 </html>

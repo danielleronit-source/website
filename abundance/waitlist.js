@@ -25,7 +25,7 @@
       form.reset();
       status.textContent = hebrew
         ? 'תודה! קיבלתי את הבקשה שלך להצטרף לרשימת ההמתנה. אעדכן אותך באימייל כשיתפרסמו פרטי המחזור הבא.'
-        : 'Thank you! I’ve received your application. I’ll email you with the dates and next steps.';
+        : 'Thank you! I’ve received your application. I’ll reach out via WhatsApp or email to schedule your qualifying call.';
     } catch {
       status.textContent = hebrew
         ? 'לא הצלחנו לאשר שהבקשה נשלחה. הפרטים שלך נשמרו בטופס. אפשר לנסות שוב או לשלוח אימייל לכתובת danielleronit@gmail.com.'
