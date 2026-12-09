@@ -25,11 +25,11 @@
       form.reset();
       status.textContent = hebrew
         ? 'תודה! קיבלתי את הבקשה שלך להצטרף לרשימת ההמתנה. אעדכן אותך באימייל כשיתפרסמו פרטי המחזור הבא.'
-        : 'Thank you! I’ve received your waitlist request. I’ll email you when details of the next Inner Source program are announced.';
+        : 'Thank you! I’ve received your application. I’ll email you with the Inner Source program details and next steps.';
     } catch {
       status.textContent = hebrew
         ? 'לא הצלחנו לאשר שהבקשה נשלחה. הפרטים שלך נשמרו בטופס. אפשר לנסות שוב או לשלוח אימייל לכתובת danielleronit@gmail.com.'
-        : 'We couldn’t confirm your request was sent. Your details are still here. Please try again, or email danielleronit@gmail.com.';
+        : 'We couldn’t confirm your application was sent. Your details are still here. Please try again, or email danielleronit@gmail.com.';
     } finally {
       sending = false;
       button.disabled = false;

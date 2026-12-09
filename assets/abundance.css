@@ -44,9 +44,6 @@
 .dream-hero .dream-subheading {max-width: 680px; margin: 26px auto 40px; color: var(--ink); font-size: clamp(23px,3vw,31px); line-height: 1.5; font-family: "Cormorant Garamond",Georgia,serif;}
 .dream-hero h2.dream-subheading {font-weight: 400; letter-spacing: normal;}
 .abundance-page .dream-hero h2.dream-subheading::after {display: none;}
-.dream-hero-copy {max-width: 900px; margin: 0 auto 20px;}
-.dream-hero-copy p {font-size: clamp(16px, 1.7vw, 18px); line-height: 1.6;}
-.dream-hero-copy p:not(:last-child) {margin-bottom: 20px;}
 .dream-opening {max-width: 650px; margin: 0 auto;}
 .dream-opening p {margin-bottom: 18px;}
 .dream-hero .button {margin-top: 30px;}
@@ -58,12 +55,18 @@
   --quote-sage: #e2ecd8;
   --journey-green: #507247;
 }
-.abundance-page .dream-hero + .abundance-themes:lang(en) {
+.abundance-page .abundance-themes:lang(en) {
   background-color: var(--journey-paper);
 }
-.abundance-page .dream-hero + .abundance-themes:lang(en) :is(h2, p, strong) {
+.abundance-page .abundance-themes:lang(en) :is(h2, p, strong) {
   color: var(--journey-green);
 }
+.abundance-page .abundance-money-body {
+  padding-top: clamp(36px, 5vw, 64px);
+  background-color: var(--sage-soft);
+}
+.abundance-money-body :is(h2, p) {color: var(--journey-green); font-weight: 700;}
+.abundance-money-body h2 {font-size: clamp(34px, 5vw, 55px); text-wrap: balance;}
 .abundance-page .abundance-journey:lang(en) {
   padding-bottom: clamp(30px, 5vw, 60px);
   background-color: var(--sage-soft);
@@ -238,8 +241,8 @@
 .abundance-possibilities .clean-list strong {font-weight: 700;}
 
 /* Maintain alternating backgrounds as sections are added or removed. */
-.abundance-page main > :nth-child(2n of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--paper);}
-.abundance-page main > :nth-child(2n + 3 of section:where(:not(.abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--sage-soft);}
+.abundance-page main > :nth-child(2n of section:where(:not(.abundance-money-body, .abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--paper);}
+.abundance-page main > :nth-child(2n + 3 of section:where(:not(.abundance-money-body, .abundance-mindset, .abundance-imagine, .abundance-audience, .abundance-join))) {background-color: var(--sage-soft);}
 
 .abundance-theme-list {list-style: none; padding: 0; margin: 36px 0 24px; counter-reset: abundance-theme; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;}
 .abundance-theme-list > li {counter-increment: abundance-theme; min-width: 0; padding: clamp(24px,3vw,32px); border: 1px solid var(--line); background: rgba(251,248,242,.75);}
@@ -312,6 +315,7 @@
 /* Let the opening texture dissolve into the next section. */
 .abundance-page .dream-hero { position: relative; isolation: isolate; padding-bottom: 150px; }
 .abundance-page .dream-hero:lang(en) {
+  --hero-fade-end: var(--sage-soft);
   padding-top: clamp(44px, 5vw, 54px);
   padding-bottom: clamp(92px, 10vw, 116px);
 }
@@ -324,7 +328,7 @@
   position: absolute;
   inset: auto 0 -1px;
   height: 180px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(251,248,242,.35) 30%, var(--journey-paper, var(--paper)) 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(251,248,242,.35) 30%, var(--hero-fade-end, var(--paper)) 100%);
   pointer-events: none;
   z-index: -1;
 }
