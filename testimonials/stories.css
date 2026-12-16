@@ -300,6 +300,7 @@
 .testimonials-page .story-band.tone-salmon { background: #f3d8ce; }
 
 .testimonials-page .testimonials-discovery > .narrow > p { max-width: 660px; margin-inline: auto; }
+.testimonials-page .testimonials-discovery h2 + p { margin-block-start: clamp(24px, 4vw, 36px); }
 .testimonials-page .testimonials-discovery .discovery-invitation-note { font-size: 16px; }
 .testimonials-page .discovery-form { max-width: 580px; margin: 36px auto 0; text-align: start; scroll-margin-top: 30px; }
 .testimonials-page .discovery-field { display: grid; gap: 8px; margin-bottom: 22px; }
