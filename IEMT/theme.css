@@ -19,6 +19,10 @@
   background: var(--sage-soft);
 }
 
+.iemt-page .iemt-experiences {
+  background: #f7e6df;
+}
+
 .iemt-page .invitation-opening {
   display: block;
   font-size: clamp(64px, 9vw, 104px);

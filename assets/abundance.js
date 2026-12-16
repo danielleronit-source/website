@@ -25,10 +25,24 @@
     observer.observe(hero);
   }
 
+  const greeting = widget.querySelector('.contact-greeting');
   const dismiss = widget.querySelector('.contact-dismiss');
-  if (!dismiss) return;
+  if (!greeting || !dismiss) return;
+
+  const greetingScrollDistance = 160;
+  let scrollStart = Math.max(0, window.scrollY);
+  const showGreetingOnScroll = () => {
+    const scrollPosition = Math.max(0, window.scrollY);
+    scrollStart = Math.min(scrollStart, scrollPosition);
+    if (scrollPosition - scrollStart < greetingScrollDistance) return;
+
+    greeting.hidden = false;
+    window.removeEventListener('scroll', showGreetingOnScroll);
+  };
+  window.addEventListener('scroll', showGreetingOnScroll, {passive: true});
+
   dismiss.addEventListener('click', () => {
-    widget.querySelector('.contact-greeting').hidden = true;
+    greeting.hidden = true;
     widget.classList.add('contact-compact');
     widget.querySelector('.contact-launcher').focus({preventScroll: true});
   });
