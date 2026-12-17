@@ -7,7 +7,7 @@ POSTS=json.loads((ROOT/'content/blog-posts.json').read_text())
 BASE='https://danielleronit.com'
 E=escape
 HEADER='''<header class="site-header" dir="ltr" aria-label="Page header">
-  <a class="site-brand" href="/">Danielle Ronit</a>
+  <a class="site-brand" href="/">Danielle Ronit<span class="site-brand-subtitle" dir="auto">Coach &amp; Facilitator</span></a>
   <nav class="site-links" aria-label="Main navigation">
     <a href="/IEMT/">One-on-One Sessions</a>
     <details class="site-programs">
@@ -43,7 +43,7 @@ def document(title,description,path,body,schema,image=None):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/IEMT/style.css?v=iemt-moshe-1">
-  <link rel="stylesheet" href="/assets/site-header.css?v=menu-click-fix-2">
+  <link rel="stylesheet" href="/assets/site-header.css?v=brand-subtitle-2">
   <link rel="stylesheet" href="/assets/blog.css?v=portrait-crop-1">
   <script type="application/ld+json">{schema_json}</script>
 </head>
